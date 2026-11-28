@@ -1,0 +1,4 @@
+-- Here you can override neovim options
+-- vim.opt.expandtab = false
+-- vim.opt.tabstop = 8
+-- vim.opt.shiftwidth = 4

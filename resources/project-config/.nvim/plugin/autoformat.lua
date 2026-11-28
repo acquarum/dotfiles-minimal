@@ -1,0 +1,19 @@
+-- Here you can override the default behavior of the autoformatter
+
+-- local conform = require('conform')
+--
+-- conform.formatters = {
+--   custom_clang_format = {
+--     inherit = false,
+--     command = 'custom_formatter',
+--     stdin = true,
+--   }
+-- }
+--
+-- conform.formatters_by_ft = {
+--   c = { 'custom_clang_format' },
+-- }
+--
+-- conform.default_format_opts = {
+--   lsp_format = 'never',
+-- }

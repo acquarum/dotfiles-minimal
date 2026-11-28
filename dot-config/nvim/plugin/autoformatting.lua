@@ -1,0 +1,25 @@
+vim.pack.add {
+  'https://github.com/stevearc/conform.nvim',
+}
+
+require('conform').setup {
+  notify_on_error = false,
+  default_format_opts = {
+    -- Use external formatters if configured below, otherwise use LSP formatting
+    lsp_format = 'fallback',
+  },
+  formatters_by_ft = {
+    lua = { 'stylua' },
+    c = { 'clang_format' },
+    sh = { 'shfmt' },
+  },
+}
+
+require('core.helpers').map(
+  '<leader>fo',
+  function() require('conform').format() end,
+  {
+    desc = 'Conform: [fo]rmat current buffer',
+    mode = { 'n', 'v' }
+  }
+)

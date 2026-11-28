@@ -1,0 +1,36 @@
+-- Here you can override the behavior of telescope pickers
+
+-- local map = require('core.helpers').map
+--
+-- local builtin = require 'telescope.builtin'
+--
+-- local ignore_pattern = { '^.hg/', '^node_modules/', '^.git/', '^.venv/' }
+--
+-- map('<leader>sf',
+--   function()
+--     builtin.find_files {
+--       file_ignore_patterns = ignore_pattern,
+--     }
+--   end,
+--   'Telescope: [s]earch [f]iles'
+-- )
+--
+-- map(
+--   '<leader>lg',
+--   function()
+--     builtin.live_grep {
+--       file_ignore_patterns = ignore_pattern,
+--     }
+--   end,
+--   'Telescope: [l]ive [g]rep workspace files'
+-- )
+--
+-- map(
+--   '<leader>fw',
+--   function()
+--     builtin.grep_string {
+--       file_ignore_patterns = ignore_pattern,
+--     }
+--   end,
+--   'Telescope: [f]ind current [w]ord'
+-- )

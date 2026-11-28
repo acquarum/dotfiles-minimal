@@ -1,0 +1,16 @@
+-- Here you can override lsp behavior
+
+-- vim.lsp.config('clangd', {
+--   cmd = {
+--     'clangd',
+--     '--background-index',
+--     '-j=4',
+--     '--clang-tidy=true',
+--     '--clang-tidy-checks=-misc-unused-includes',
+--     '--header-insertion=never',
+--     '--log=verbose',
+--     '--pretty'
+--   }
+-- })
+--
+-- vim.lsp.enable('clangd')

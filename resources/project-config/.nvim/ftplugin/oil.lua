@@ -1,0 +1,13 @@
+-- Add elements to the ignore_pattern depending on the project
+-- local ignore_pattern = { '^.hg/', '^node_modules/', '^.git/', '^.venv/' }
+--
+-- require('core.helpers').map(
+--   '<leader>sf',
+--   function()
+--     require('telescope.builtin').find_files {
+--       cwd = require('oil').get_current_dir(),
+--       file_ignore_patterns = ignore_pattern,
+--     }
+--   end,
+--   { desc = 'Oil: [S]earch [f]iles in oil current directory', buffer = 0, nowait = true }
+-- )
