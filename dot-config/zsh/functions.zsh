@@ -1,13 +1,11 @@
 
 plugin_install () {
 	local plugin_path="${3}/${2}"
-	if [[ ! -d "${plugin_path}" ]]; then
-		local plugin_url="https://github.com/${1}/${2}"
-		mkdir -p "${3}"
-		echo "Installing plugin ${plugin_url} at ${3}..."
-		git clone --depth=1 "${plugin_url}" "$plugin_path" \
-			|| { echo "ERROR: failed to install plugin ${plugin_url}" >&2; return 1; }
-	fi
+	local plugin_url="https://github.com/${1}/${2}"
+	mkdir -p "${3}"
+	echo "Installing plugin ${plugin_url} at ${3}..."
+	git clone --depth=1 "${plugin_url}" "$plugin_path" \
+		|| { echo "ERROR: failed to install plugin ${plugin_url}" >&2; return 1; }
 	return 0
 }
 
@@ -23,25 +21,23 @@ plugins_update () {
 
 prompt_plugin_install () {
 	local plugin_path="${3}/${2}"
-	if [[ ! -d "${plugin_path}" ]]; then
-		local plugin_url="https://github.com/${1}/${2}"
-		while true; do
-			echo -n "Install plugin ${plugin_url} at ${plugin_path} [y/n/c]? "
-			read answer
-			case $answer in
-				[Yy]* )
-					mkdir -p "${3}"
-					echo "Installing plugin ${plugin_url} at ${3}..."
-					git clone --depth=1 "${plugin_url}" "$plugin_path" \
-						|| { echo "ERROR: failed to install plugin ${plugin_url}" >&2; return 1; }
-					return 0
-					break;;
-				[Nn]* ) echo "Skip installing plugin ${plugin_url}..."; return 1;;
-				[Cc]* ) echo "Quitting..."; return 1;;
-				* ) echo "Please answer y (yes), n (no), or c (cancel)." ;;
-			esac
-		done
-	fi
+	local plugin_url="https://github.com/${1}/${2}"
+	while true; do
+		echo -n "Install plugin ${plugin_url} at ${plugin_path} [y/n/c]? "
+		read answer
+		case $answer in
+			[Yy]* )
+				mkdir -p "${3}"
+				echo "Installing plugin ${plugin_url} at ${3}..."
+				git clone --depth=1 "${plugin_url}" "$plugin_path" \
+					|| { echo "ERROR: failed to install plugin ${plugin_url}" >&2; return 1; }
+				return 0
+				break;;
+			[Nn]* ) echo "Skip installing plugin ${plugin_url}..."; return 1;;
+			[Cc]* ) echo "Quitting..."; return 1;;
+			* ) echo "Please answer y (yes), n (no), or c (cancel)." ;;
+		esac
+	done
 }
 
 prompt_plugins_update () {

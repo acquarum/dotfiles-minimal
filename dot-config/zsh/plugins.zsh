@@ -1,6 +1,6 @@
 source "$ZDOTDIR/functions.zsh"
 
-if prompt_plugin_install romkatv powerlevel10k $ZPLUGINSDIR; then
+if [ -d $ZPLUGINSDIR/powerlevel10k ] || prompt_plugin_install romkatv powerlevel10k $ZPLUGINSDIR; then
 	# Covenient fix to change p10k cache folder to $ZCACHEDIR/zsh
 	() {
 	  local XDG_CACHE_HOME=${ZCACHEDIR:-$HOME/.cache}
@@ -11,11 +11,11 @@ if prompt_plugin_install romkatv powerlevel10k $ZPLUGINSDIR; then
 	}
 fi
 
-if prompt_plugin_install zsh-users zsh-autosuggestions $ZPLUGINSDIR; then
+if [ -d $ZPLUGINSDIR/zsh-autosuggestions ] || prompt_plugin_install zsh-users zsh-autosuggestions $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh"
 fi
 
-if prompt_plugin_install jeffreytse zsh-vi-mode $ZPLUGINSDIR; then
+if [ -d $ZPLUGINSDIR/zsh-vi-mode ] || prompt_plugin_install jeffreytse zsh-vi-mode $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
 
 	# Enable yanking to system clipboard and pasting with gp/gP
@@ -31,11 +31,11 @@ if prompt_plugin_install jeffreytse zsh-vi-mode $ZPLUGINSDIR; then
 	}
 fi
 
-if prompt_plugin_install zsh-users zsh-completions $ZPLUGINSDIR; then
+if [ -d $ZPLUGINSDIR/zsh-completions ] || prompt_plugin_install zsh-users zsh-completions $ZPLUGINSDIR; then
 	fpath+="$ZPLUGINSDIR/zsh-completions/src"
 fi
 
 # Load syntax highlighting last
-if prompt_plugin_install zsh-users zsh-syntax-highlighting $ZPLUGINSDIR; then
+if [ -d $ZPLUGINSDIR/zsh-syntax-highlighting ] || prompt_plugin_install zsh-users zsh-syntax-highlighting $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh"
 fi

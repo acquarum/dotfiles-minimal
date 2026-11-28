@@ -36,5 +36,6 @@ Minimal set of dotfiles meant to be installed offline, after having manually ins
 - If you plan on using git, change the values inside ```dot-config/git/config``` to reflect your github username and email
 - Run ```install.sh```
 - If you want, install the recommended font (MesloLGS Nerd Font, you can find it under resources)
-- The first time you run zsh, tmux or neovim you will be asked if you want to install the included plugins
+- The first time you run zsh or neovim you will be asked if you want to install the included plugins
+- Tmux plugins need to be installed manually by pressing <prefix>I
 
