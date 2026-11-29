@@ -8,5 +8,5 @@ if [[ -z "$XDG_STATE_HOME" ]]; then; export XDG_STATE_HOME="$HOME/.local/state";
 if [[ -z "$XDG_CACHE_HOME" ]]; then; export XDG_CACHE_HOME="$HOME/.cache"; fi
 if [[ -z "$XDG_BIN_HOME" ]]; then; export XDG_BIN_HOME="$HOME/.local/bin"; fi
 
-# ---------- Zsh directories ---------- #
-export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+# ---------- Zsh config directory ---------- #
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"

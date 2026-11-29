@@ -1,4 +1,8 @@
-
+# ---------- Install plugin to directory ---------- #
+# Args:
+#	- $1: github username of the plugin creator
+#	- $2: name of the repository
+#	- $3: Path to the parent directory where the plugin will be cloned
 plugin_install () {
 	local plugin_path="${3}/${2}"
 	local plugin_url="https://github.com/${1}/${2}"
@@ -9,6 +13,10 @@ plugin_install () {
 	return 0
 }
 
+
+# ---------- Update all plugins in directory ---------- #
+# Args:
+#	- $1: Path to the parent direcotory of the plugins
 plugins_update () {
 	local dir
 	for dir in "${1}"/*/; do
@@ -19,6 +27,12 @@ plugins_update () {
 	return 0
 }
 
+
+# ---------- Prompt user to install plugin to directory ---------- #
+# Args:
+#	- $1: github username of the plugin creator
+#	- $2: name of the repository
+#	- $3: Path to the directory where the plugin will be cloned
 prompt_plugin_install () {
 	local plugin_path="${3}/${2}"
 	local plugin_url="https://github.com/${1}/${2}"
@@ -40,6 +54,10 @@ prompt_plugin_install () {
 	done
 }
 
+
+# ---------- Prompt the user to update all plugins in directory ---------- #
+# Args:
+#	- $1: Path to the parent direcotory of the plugins
 prompt_plugins_update () {
 	local dir
 	for dir in "${1}"/*/; do

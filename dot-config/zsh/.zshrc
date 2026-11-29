@@ -1,6 +1,11 @@
+# ---------- Zsh directories ---------- #
+
 export ZPLUGINSDIR="$ZDOTDIR/plugins";
 export ZCACHEDIR="$XDG_CACHE_HOME/zsh"
 export ZSTATEDIR="$XDG_STATE_HOME/zsh"
+
+
+# ---------- P10k instant prompt ---------- #
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -8,6 +13,9 @@ export ZSTATEDIR="$XDG_STATE_HOME/zsh"
 if [[ -r "$ZCACHEDIR/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "$ZCACHEDIR/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
+
+
+# ---------- Shell options ---------- #
 
 # History
 HISTSIZE=10000
@@ -33,27 +41,41 @@ if [[ ! -o login ]]; then
 	fi
 fi
 
-# Add user private bin directory to PATH
+
+# ---------- User path ---------- #
+
 export path=($XDG_BIN_HOME $path)
 
+
 # ---------- Editor ---------- #
+
 export SUDO_EDITOR=nvim
 export EDITOR=nvim
 export VISUAL=nvim
 
+
 # ---------- Pager ---------- #
+
 export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'"
 
-# Fzf
+
+# ---------- Fzf ---------- #
+
 source "$ZDOTDIR/fzf.zsh"
 
-# Plugins
-source "$ZDOTDIR/plugins.zsh"
 
-# Aliases
+# ---------- Aliases ---------- #
+
 source "$ZDOTDIR/aliases.zsh"
 
-### COMPLETION ###
+
+# ---------- Plugins ---------- #
+
+source "$ZDOTDIR/plugins.zsh"
+
+
+# ---------- Completion ---------- #
+
 autoload -Uz compinit; compinit -d "$ZCACHEDIR/zcompdump"
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'

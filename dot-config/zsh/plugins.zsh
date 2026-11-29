@@ -1,5 +1,8 @@
 source "$ZDOTDIR/functions.zsh"
 
+
+# ---------- Powerlevel10k prompt ---------- #
+
 if [ -d $ZPLUGINSDIR/powerlevel10k ] || prompt_plugin_install romkatv powerlevel10k $ZPLUGINSDIR; then
 	# Covenient fix to change p10k cache folder to $ZCACHEDIR/zsh
 	() {
@@ -11,9 +14,15 @@ if [ -d $ZPLUGINSDIR/powerlevel10k ] || prompt_plugin_install romkatv powerlevel
 	}
 fi
 
+
+# ---------- Fish-like autosuggestions ---------- #
+
 if [ -d $ZPLUGINSDIR/zsh-autosuggestions ] || prompt_plugin_install zsh-users zsh-autosuggestions $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh"
 fi
+
+
+# ---------- Better vi mode ---------- #
 
 if [ -d $ZPLUGINSDIR/zsh-vi-mode ] || prompt_plugin_install jeffreytse zsh-vi-mode $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
@@ -31,11 +40,17 @@ if [ -d $ZPLUGINSDIR/zsh-vi-mode ] || prompt_plugin_install jeffreytse zsh-vi-mo
 	}
 fi
 
+
+# ---------- Completion definitions for most well-known tools ---------- #
+
 if [ -d $ZPLUGINSDIR/zsh-completions ] || prompt_plugin_install zsh-users zsh-completions $ZPLUGINSDIR; then
 	fpath+="$ZPLUGINSDIR/zsh-completions/src"
 fi
 
-# Load syntax highlighting last
+
+# ---------- Syntax highlighting ---------- #
+
+# Has to be loaded after all other plugins
 if [ -d $ZPLUGINSDIR/zsh-syntax-highlighting ] || prompt_plugin_install zsh-users zsh-syntax-highlighting $ZPLUGINSDIR; then
 	source "$ZPLUGINSDIR/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh"
 fi
