@@ -1,5 +1,4 @@
-# Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+# ---------- Set up fzf key bindings and fuzzy completion ---------- #
 
 # strip-cwd-prefix removes the leading ./ from results
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --strip-cwd-prefix'

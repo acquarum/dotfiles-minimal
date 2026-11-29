@@ -76,10 +76,10 @@ source "$ZDOTDIR/plugins.zsh"
 
 # ---------- Completion ---------- #
 
+# Add user defined completion definitions to zsh search path
+fpath=("$ZDOTDIR/zfunctions" $fpath)
+
 autoload -Uz compinit; compinit -d "$ZCACHEDIR/zcompdump"
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-
-# Reuse ls completions for eza (avoids defining a separate completion function)
-compdef eza=ls
 
