@@ -73,7 +73,7 @@ return {
     '--header-insertion=never',
     '--log=verbose',
     '--pretty'
-  }
+  },
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
   root_markers = {
     '.clangd',
