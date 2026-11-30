@@ -1,11 +1,11 @@
 vim.pack.add {
- { src = 'https://github.com/saghen/blink.cmp', version = 'v1.10.2' },
+  { src = 'https://github.com/saghen/blink.cmp', version = 'v1.10.2' },
 }
 -- Plugin configuration
 require('blink.cmp').setup {
   keymap = {
     preset = 'none',
-    ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
+    ['<C-Space>'] = { 'show', 'show_documentation', 'hide_documentation' },
     ['<C-e>'] = { 'hide', 'fallback' },
     ['<C-y>'] = { 'select_and_accept', 'fallback' },
 

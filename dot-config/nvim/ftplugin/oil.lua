@@ -1,4 +1,3 @@
-
 require('core.helpers').map(
   '<leader>sf',
   function()
