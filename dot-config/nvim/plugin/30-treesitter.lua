@@ -3,13 +3,14 @@ vim.pack.add {
   'https://github.com/nvim-treesitter/nvim-treesitter-context'
 }
 
-require('nvim-treesitter').setup {
+local nvim_treesitter = require('nvim-treesitter')
+
+nvim_treesitter.setup {
   -- Directory to install parsers and queries to (prepended to `runtimepath` to have priority)
   install_dir = vim.fn.stdpath('data') .. '/site'
 }
 
--- Install basic parsers if not already available (wait at most 5 minutes)
-require('nvim-treesitter').install({
+local parsers = {
   'lua',
   'python',
   'c',
@@ -22,10 +23,54 @@ require('nvim-treesitter').install({
   'toml',
   'vim',
   'vimdoc',
-  'luadoc'
-}):wait(300000)
+  'luadoc',
+  'diff',
+  'gitcommit',
+  'markdown',
+  'markdown_inline',
+}
 
-local available_parsers = require('nvim-treesitter').get_available()
+---@param language string
+local function parser_try_install(language)
+  nvim_treesitter.install(language):wait(60000)
+
+  local query_path = '~/.local/share/nvim/site/pack/core/opt/nvim-treesitter/runtime/queries/' .. language
+  local query_link = '~/.local/share/nvim/site/queries/' .. language
+
+  -- Adjust symlinks
+  local error = os.execute(('ln -sfnr %s %s'):format(query_path, query_link))
+
+  if error == 0 then
+    vim.notify(('Successfully converted \'%s\' query symlink from absolute to relative'):format(language))
+  else
+    vim.notify(('Failed to convert \'%s\' query symlink from absolute to relative'):format(language),
+      vim.log.levels.ERROR)
+  end
+end
+
+local available_parsers = nvim_treesitter.get_available()
+local installed_parsers = nvim_treesitter.get_installed 'parsers'
+
+-- Install basic parsers if not already available (wait at most one minute for each one)
+local chose_all = false
+for _, parser in pairs(parsers) do
+  if not vim.tbl_contains(installed_parsers, parser) then
+    if chose_all then
+      parser_try_install(parser)
+    else
+      local choice = vim.fn.confirm(
+        ('No parser found for language \'%s\'. Do you want to install it?'):format(parser),
+        "&Yes\n&No\n&All"
+      )
+      if choice == 1 then -- Chose Yes
+        parser_try_install(parser)
+      elseif choice == 3 then -- Chose All
+        chose_all = true
+        parser_try_install(parser)
+      end
+    end
+  end
+end
 
 -- Enable tree-sitter features
 vim.api.nvim_create_autocmd('FileType', {
@@ -41,7 +86,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
     -- Check if a parser is installed, otherwise ask the user if they want to install it
     if
-        not vim.tbl_contains(require('nvim-treesitter').get_installed 'parsers', language)
+        not vim.tbl_contains(nvim_treesitter.get_installed 'parsers', language)
         and vim.tbl_contains(available_parsers, language)
     then
       local choice = vim.fn.confirm(
@@ -49,7 +94,7 @@ vim.api.nvim_create_autocmd('FileType', {
         "&Yes\n&No\n&Cancel"
       )
       if choice == 1 then
-        require('nvim-treesitter').install(language):wait(60000) -- Wait at most one minute
+        parser_try_install(language)
       end
     end
 
