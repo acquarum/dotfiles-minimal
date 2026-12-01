@@ -23,8 +23,8 @@ mkdir -p "$HOME/.local/state/zsh"
 mkdir -p "$HOME/.cache/zsh"
 
 # Create directories needed by neovim
-mkdir -p "$HOME/.local/share/nvim/site/pack/core"
-mkdir -p "./dot-local/share/nvim/site/pack/core/opt"
+mkdir -p "$HOME/.local/share/nvim"
+mkdir -p "./dot-local/share/nvim/site"
 
 # Install dotfiles
 stow --dotfiles .

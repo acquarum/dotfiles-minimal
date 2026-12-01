@@ -32,34 +32,6 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
--- Enable tree-sitter features
-vim.api.nvim_create_autocmd('FileType', {
-  desc = 'Enable tree-sitter features if available',
-  group = general_config,
-  callback = function(args)
-    local buf, filetype = args.buf, args.match
-
-    -- Check if there's a language registered for <FileType>
-    local language = vim.treesitter.language.get_lang(filetype)
-    if not language then
-      return
-    end
-
-    -- Check if a parser exists and load it
-    if not vim.treesitter.language.add(language) then
-      return
-    end
-
-    -- Enable syntax highlighting and other treesitter features
-    vim.treesitter.start(buf, language)
-
-    -- Enable treesitter based folds
-    -- For more info on folds see `:help folds`
-    vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    vim.wo[0][0].foldmethod = 'expr'
-  end,
-})
-
 -------------------------
 ----- INSTALL HOOKS -----
 -------------------------
@@ -73,12 +45,12 @@ vim.api.nvim_create_autocmd('PackChanged', {
       return
     end
 
-    -- if name == 'nvim-treesitter' then
-    --   if not ev.data.active then
-    --     vim.cmd.packadd 'nvim-treesitter'
-    --   end
-    --   vim.cmd 'TSUpdate'
-    -- end
+    if name == 'nvim-treesitter' then
+      if not ev.data.active then
+        vim.cmd.packadd 'nvim-treesitter'
+      end
+      vim.cmd 'TSUpdate'
+    end
 
     if name == 'telescope-fzf-native' then
       require('core.helpers').run_build(name, { 'make' }, ev.data.path)
