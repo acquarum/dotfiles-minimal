@@ -1,6 +1,6 @@
 # dotfiles-minimal
 
-Minimal set of dotfiles meant to be installed offline, after having manually installed the required dependencies listed below.
+Minimal set of dotfiles meant to work both online and offline, after having manually installed the required dependencies listed below.
 
 ### Dependencies
 
@@ -8,6 +8,8 @@ Minimal set of dotfiles meant to be installed offline, after having manually ins
 
 - zsh
 - neovim
+- nodejs
+- tree-sitter-cli
 - tmux
 - gnu stow
 - junegunn/fzf
@@ -19,8 +21,6 @@ Minimal set of dotfiles meant to be installed offline, after having manually ins
 
 #### Optional
 
-- git
-- tree-sitter-cli
 - clangd
 - clang-format
 - lua-language-server
@@ -36,6 +36,6 @@ Minimal set of dotfiles meant to be installed offline, after having manually ins
 - If you plan on using git, change the values inside ```dot-config/git/config``` to reflect your github username and email
 - Run ```install.sh```
 - If you want, install the recommended font (MesloLGS Nerd Font, you can find it under resources)
-- The first time you run zsh or neovim you will be asked if you want to install the included plugins
-- Tmux plugins need to be installed manually by pressing <prefix>I
+- The first time you run zsh or neovim you will be asked if you want to install the included plugins and treesitter parsers
+- Tmux plugins need to be installed manually by pressing <prefix>I inside a tmux session
 
