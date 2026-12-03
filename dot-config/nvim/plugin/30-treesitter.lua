@@ -4,10 +4,11 @@ vim.pack.add {
 }
 
 local nvim_treesitter = require('nvim-treesitter')
+local parsers_install_dir = vim.fn.stdpath('data') .. '/site'
 
 nvim_treesitter.setup {
   -- Directory to install parsers and queries to (prepended to `runtimepath` to have priority)
-  install_dir = vim.fn.stdpath('data') .. '/site'
+  install_dir = parsers_install_dir
 }
 
 local parsers = {
@@ -34,18 +35,23 @@ local parsers = {
 local function parser_try_install(language)
   nvim_treesitter.install(language):wait(60000)
 
-  local query_path = '~/.local/share/nvim/site/pack/core/opt/nvim-treesitter/runtime/queries/' .. language
-  local query_link = '~/.local/share/nvim/site/queries/' .. language
-
   -- Adjust symlinks
-  local error = os.execute(('ln -sfnr %s %s'):format(query_path, query_link))
+  local exit_status = vim.system({
+    'ln',
+    '-sfr',
+    parsers_install_dir .. '/pack/core/opt/nvim-treesitter/runtime/queries/' .. language,
+    parsers_install_dir .. '/queries'
+  }):wait()
 
-  if error == 0 then
-    vim.notify(('Successfully converted \'%s\' query symlink from absolute to relative'):format(language))
-  else
-    vim.notify(('Failed to convert \'%s\' query symlink from absolute to relative'):format(language),
-      vim.log.levels.ERROR)
+  if exit_status.code ~= 0 then
+    vim.notify(
+      ('Failed to convert \'%s\' query symlink from absolute to relative: %s (exit code %d))'):format(language, exit_status.stderr, exit_status.code),
+      vim.log.levels.ERROR
+    )
+    return
   end
+
+  vim.notify(('Successfully converted \'%s\' query symlink from absolute to relative'):format(language))
 end
 
 local available_parsers = nvim_treesitter.get_available()
