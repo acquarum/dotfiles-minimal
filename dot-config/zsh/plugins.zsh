@@ -41,13 +41,6 @@ if [ -d $ZPLUGINSDIR/zsh-vi-mode ] || prompt_plugin_install jeffreytse zsh-vi-mo
 fi
 
 
-# ---------- Completion definitions for most well-known tools ---------- #
-
-if [ -d $ZPLUGINSDIR/zsh-completions ] || prompt_plugin_install zsh-users zsh-completions $ZPLUGINSDIR; then
-	fpath+="$ZPLUGINSDIR/zsh-completions/src"
-fi
-
-
 # ---------- Syntax highlighting ---------- #
 
 # Has to be loaded after all other plugins
