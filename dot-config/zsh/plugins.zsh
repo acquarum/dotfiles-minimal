@@ -1,17 +1,27 @@
 source "$ZDOTDIR/functions.zsh"
 
+# ---------- Pure prompt ---------- #
+if [ -d $ZPLUGINSDIR/pure ] || prompt_plugin_install sindresorhus pure $ZPLUGINSDIR; then
+	fpath+=("$ZPLUGINSDIR/pure")
 
-# ---------- Powerlevel10k prompt ---------- #
+	autoload -U promptinit; promptinit
 
-if [ -d $ZPLUGINSDIR/powerlevel10k ] || prompt_plugin_install romkatv powerlevel10k $ZPLUGINSDIR; then
-	# Covenient fix to change p10k cache folder to $ZCACHEDIR/zsh
-	() {
-	  local XDG_CACHE_HOME=${ZCACHEDIR:-$HOME/.cache}
-	  source "$ZPLUGINSDIR/powerlevel10k/powerlevel10k.zsh-theme"
-	  if [[ -f "$ZDOTDIR/.p10k.zsh" ]]; then
-		source "$ZDOTDIR/.p10k.zsh"
-	  fi
-	}
+	# Pure options
+	PURE_GIT_UNTRACKED_DIRTY=0
+	PURE_GIT_PULL=0
+	zstyle :prompt:pure:git:dirty detailed yes
+	zstyle :prompt:pure:environment:nix-shell show no
+	zstyle :prompt:pure:git:stash show yes
+
+	# Pure colors
+	local magenta="#FF6AC1"
+	local red="#FF5C57"
+	zstyle :prompt:pure:prompt:success color "$magenta"
+	zstyle :prompt:pure:prompt:error color "$red"
+	zstyle :prompt:pure:suspended_jobs color "$red"
+	zstyle :prompt:pure:git:branch:cached color "$red"
+
+	prompt pure
 fi
 
 
