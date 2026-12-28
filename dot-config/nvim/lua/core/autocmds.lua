@@ -8,7 +8,7 @@ local general_config = vim.api.nvim_create_augroup('general_config', { clear = t
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking text',
   group = general_config,
-  callback = function() vim.hl.on_yank() end,
+  callback = function() vim.hl.hl_op { higroup='Visual' } end,
 })
 
 -- Restore last cursor position when opening file
