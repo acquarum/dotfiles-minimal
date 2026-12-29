@@ -1,7 +1,5 @@
-vim.opt.exrc = false
+vim.o.exrc = false
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
 
-vim.lsp.enable('lua_ls')
-
-vim.opt.tabstop = 2
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
+vim.lsp.enable 'lua_ls'
