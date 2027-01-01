@@ -26,30 +26,30 @@ map('<leader>\\', '<C-w>v', 'Split window vertically')
 map('<leader>-', '<C-w>s', 'Split window horizontally')
 map('<C-A-k>', function()
   if vim.fn.winnr() == vim.fn.winnr 'j' then
-    vim.cmd [[resize +1]]
+    vim.api.nvim_win_resize(0, -1, vim.api.nvim_win_get_height(0) + 1, { anchor = 'bottom' })
   else
-    vim.cmd [[resize -1]]
+    vim.api.nvim_win_resize(0, -1, vim.api.nvim_win_get_height(0) - 1, { anchor = 'top' })
   end
 end, 'Resize window: move horizontal diveder up')
 map('<C-A-j>', function()
   if vim.fn.winnr() == vim.fn.winnr 'j' and vim.fn.winnr() ~= vim.fn.winnr 'k' then
-    vim.cmd [[resize -1]]
+    vim.api.nvim_win_resize(0, -1, vim.api.nvim_win_get_height(0) - 1, { anchor = 'bottom' })
   else
-    vim.cmd [[resize +1]]
+    vim.api.nvim_win_resize(0, -1, vim.api.nvim_win_get_height(0) + 1, { anchor = 'top' })
   end
 end, 'Resize window: move horizontal diveder down')
 map('<C-A-h>', function()
   if vim.fn.winnr() == vim.fn.winnr 'l' then
-    vim.cmd [[vertical resize +1]]
+    vim.api.nvim_win_resize(0, vim.api.nvim_win_get_width(0) + 1, -1, { anchor = 'right' })
   else
-    vim.cmd [[vertical resize -1]]
+    vim.api.nvim_win_resize(0, vim.api.nvim_win_get_width(0) - 1, -1, { anchor = 'left' })
   end
 end, 'Resize window: move vertical diveder left')
 map('<C-A-l>', function()
   if vim.fn.winnr() == vim.fn.winnr 'l' and vim.fn.winnr() ~= vim.fn.winnr 'h' then
-    vim.cmd [[vertical resize -1]]
+    vim.api.nvim_win_resize(0, vim.api.nvim_win_get_width(0) - 1, -1, { anchor = 'right' })
   else
-    vim.cmd [[vertical resize +1]]
+    vim.api.nvim_win_resize(0, vim.api.nvim_win_get_width(0) + 1, -1, { anchor = 'left' })
   end
 end, 'Resize window: move vertical diveder right')
 map('<leader>wq', '<cmd>close<CR>', 'Close the current window')
